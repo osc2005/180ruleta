@@ -1,0 +1,268 @@
+/* estilos.css - Versión Full Layout */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Montserrat', 'Arial', sans-serif; /* Fuente moderna */
+  background-color: #000000; /* Fondo Negro Puro */
+  /* Opcional: Un degradado muy sutil para que no sea negro plano aburrido */
+  background-image: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #000000 70%);
+  color: white;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* Para que no haya scroll si no es necesario */
+}
+
+/* --- HEADER PERRÓN --- */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  background: rgba(0, 0, 0, 0.8); /* Fondo semi-transparente */
+  backdrop-filter: blur(10px); /* Efecto borroso detrás */
+  border-bottom: 2px solid #ffffff; /* Línea Neón abajo */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  z-index: 100;
+  box-shadow: 0 0 20px rgba(0, 255, 204, 0.2);
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #fff;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: #ffffff; /* Color de acento */
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  text-decoration: none;
+  color: #bbb;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #FF795C;
+  text-shadow: 0 0 10px #FF795C;
+}
+
+/* --- ÁREA PRINCIPAL (Donde va la ruleta) --- */
+main {
+  flex: 1; /* Ocupa todo el espacio disponible */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative; /* Necesario para posicionar las imágenes de las esquinas */
+  margin-top: 70px; /* Espacio para el header */
+  margin-bottom: 50px; /* Espacio para el footer */
+}
+
+/* Estilos de la Ruleta (Heredados del anterior) */
+h1 {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+  margin-bottom: 20px;
+}
+
+.wheel-container {
+  position: relative;
+  width: 450px; /* Un poco más pequeña para que quepa bien */
+  height: 450px;
+  box-shadow: 0 0 60px rgba(231, 76, 60, 0.2); 
+  border-radius: 50%;
+  border: 8px solid #fff;
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.arrow {
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  border-top: 45px solid #e74c3c;
+  z-index: 10;
+  filter: drop-shadow(0 4px 4px black);
+}
+
+#spinBtn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: white;
+  border: 4px solid #e74c3c;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 20;
+  overflow: hidden;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#spinBtn img {
+    width: 100%; height: 100%; object-fit: cover;
+}
+
+#resultado {
+  margin-top: 20px;
+  font-size: 28px;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 0 0 10px #ffffff;
+  min-height: 40px;
+  z-index: 50; /* Por encima de las imágenes de fondo si se cruzan */
+}
+
+/* --- IMÁGENES DE LAS ESQUINAS --- */
+.corner-img {
+  position: absolute;
+  bottom: 0;
+  width: 200px; /* Ajusta el tamaño aquí */
+  max-height: 300px;
+  object-fit: contain;
+  opacity: 0.8; /* Un poco transparente para que se vea elegante */
+  transition: opacity 0.3s;
+  z-index: 1; /* Detrás de la ruleta si la pantalla es chica */
+}
+
+.corner-img:hover {
+  opacity: 1; /* Brilla al pasar el mouse */
+}
+
+.img-left {
+  left: 20px;
+  /* Animación de entrada opcional */
+  animation: slideInLeft 1s ease-out;
+}
+
+.img-right {
+  right: 20px;
+  animation: slideInRight 1s ease-out;
+}
+
+/* --- FOOTER --- */
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background: rgba(0, 0, 0, 0.9);
+  border-top: 1px solid #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #666;
+  z-index: 100;
+}
+   /* --- ESTILOS EXTRA PARA EL CUADRO DE OPCIONES --- */
+    
+    /* Contenedor del panel de configuración */
+    .config-box {
+      margin-top: 30px;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.6); /* Fondo semi-transparente */
+      border: 1px solid #ffffff;
+      border-radius: 15px;
+      backdrop-filter: blur(5px);
+      width: 80%;
+      max-width: 500px;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0, 255, 204, 0.1);
+      z-index: 50;
+      position: relative; /* Para que quede encima de las imágenes de fondo si toca */
+    }
+
+    .config-box h3 {
+      margin: 0 0 10px 0;
+      color: #fff;
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* El área de texto */
+    #inputOptions {
+      width: 100%;
+      height: 80px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid #555;
+      color: #fff;
+      padding: 10px;
+      border-radius: 8px;
+      resize: vertical; /* Permite cambiar tamaño verticalmente */
+      font-family: 'Arial', sans-serif;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    #inputOptions:focus {
+      border-color: #ffffff;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+    }
+
+    /* Botón de actualizar */
+    #updateBtn {
+      padding: 10px 25px;
+      background-color: #ffffff;
+      color: #000;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.3s;
+    }
+
+    #updateBtn:hover {
+      background-color: #fff;
+      box-shadow: 0 0 15px #fdfdfd;
+      transform: scale(1.05);
+    }
+ 
+
+/* Animaciones sencillas */
+@keyframes slideInLeft { from { transform: translateX(-100%); opacity: 0; } to { transform: translateX(0); opacity: 0.8; }}
+@keyframes slideInRight { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 0.8; }}
+
+/* Responsive: Si la pantalla es muy chica, ocultamos las imagenes de las esquinas para que no estorben */
+@media (max-height: 700px) {
+    .corner-img { width: 100px; }
+    .wheel-container { width: 350px; height: 350px; }
+}

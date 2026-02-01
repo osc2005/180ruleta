@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>180</title>
+  <link rel="stylesheet" href="css/index.css"> 
+</head>
+<body>
+
+  <header>
+    <div class="logo">¡Bienvenido a <span>180!</span></div>
+    <nav></nav>
+  </header>
+
+  <main>
+    
+    <h1>¡Prueba tu Suerte!</h1>
+
+    <div class="wheel-container">
+      <div class="arrow"></div>
+      <canvas id="wheel" width="500" height="500"></canvas>
+      <button id="spinBtn">
+          <img src="img/WhatsApp Image 2026-01-31 at 10.18.10 PM.jpeg" alt="Logo">
+      </button>
+    </div>
+
+    <div id="resultado"></div>
+
+    <img src="img/WhatsApp Image 2026-01-31 at 10.18.10 PM.jpeg" alt="Imagen Izquierda" class="corner-img img-left">
+    <img src="img/qr.png" alt="Imagen Derecha" class="corner-img img-right">
+
+  </main>
+
+  <footer>
+    &copy; 2026 Todos los derechos reservados - 180
+  </footer>
+
+  <script>
+    const canvas = document.getElementById('wheel');
+    const ctx = canvas.getContext('2d');
+    const spinBtn = document.getElementById('spinBtn');
+    const resultadoDiv = document.getElementById('resultado');
+
+    // Tus opciones fijas
+    const opciones = [
+        "Premio", "Penitencia", "Premio", "Penitencia", 
+        "Penitencia", "Penitencia", "Premio", "Penitencia"
+    ];
+    
+    // Tus colores fijos
+    const colores = [
+        "#FFFFFF", "#FF795C", "#FFFFFF", "#FF795C", 
+        "#FFFFFF", "#FF795C", "#FFFFFF", "#FF795C"
+    ];
+
+    let startAngle = 0;
+    const arc = Math.PI / (opciones.length / 2);
+    let spinTimeout = null;
+    let spinAngleStart = 10;
+    let spinTime = 0;
+    let spinTimeTotal = 0;
+
+    function drawRouletteWheel() {
+      const outsideRadius = 220; 
+      const textRadius = 150;
+      const insideRadius = 45; 
+
+      ctx.clearRect(0, 0, 500, 500);
+      ctx.strokeStyle = "transparent";
+      ctx.lineWidth = 0;
+      ctx.font = 'bold 18px Arial';
+
+      for(let i = 0; i < opciones.length; i++) {
+        const angle = startAngle + i * arc;
+        ctx.fillStyle = colores[i % colores.length];
+        ctx.beginPath();
+        ctx.arc(250, 250, outsideRadius, angle, angle + arc, false);
+        ctx.arc(250, 250, insideRadius, angle + arc, angle, true);
+        ctx.fill();
+        ctx.save();
+        ctx.fillStyle = "black";
+        ctx.translate(250 + Math.cos(angle + arc / 2) * textRadius, 
+                      250 + Math.sin(angle + arc / 2) * textRadius);
+        ctx.rotate(angle + arc / 2 + Math.PI / 2);
+        const text = opciones[i];
+        
+        // Ajustar tamaño de fuente si el texto es muy largo
+        if(text.length > 8) ctx.font = 'bold 14px Arial';
+        else ctx.font = 'bold 18px Arial';
+        
+        ctx.fillText(text, -ctx.measureText(text).width / 2, 0);
+        ctx.restore();
+      } 
+    }
+
+    function spin() {
+      if(spinTime < spinTimeTotal && spinTime > 0) return;
+      resultadoDiv.innerText = "";
+      spinAngleStart = Math.random() * 10 + 10; 
+      spinTime = 0;
+      spinTimeTotal = Math.random() * 3 + 4 * 1000;
+      rotateWheel();
+    }
+
+    function rotateWheel() {
+      spinTime += 30;
+      if(spinTime >= spinTimeTotal) {
+        stopRotateWheel();
+        return;
+      }
+      const spinAngle = spinAngleStart - (spinAngleStart * (spinTime / spinTimeTotal)); 
+      startAngle += (spinAngle * Math.PI / 180);
+      drawRouletteWheel();
+      spinTimeout = requestAnimationFrame(rotateWheel);
+    }
+
+    function stopRotateWheel() {
+      cancelAnimationFrame(spinTimeout);
+      const degrees = startAngle * 180 / Math.PI + 90;
+      const arcd = arc * 180 / Math.PI;
+      const index = Math.floor((360 - degrees % 360) / arcd);
+      ctx.save();
+      resultadoDiv.innerText = "¡Resultado: " + opciones[index] + "!";
+      ctx.restore();
+    }
+
+    spinBtn.addEventListener('click', spin);
+    drawRouletteWheel();
+  </script>
+</body>
+</html>
